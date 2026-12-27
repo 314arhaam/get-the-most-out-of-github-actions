@@ -138,7 +138,11 @@ jobs:
           oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
           tags: tag:ci
           hostname: llm-vm
-
+      
+      - name: Setup tailscale ssh
+        run: |
+          tailscale set --ssh
+      
       - name: Install Redis CLI
         run: |
           sudo apt-get update
