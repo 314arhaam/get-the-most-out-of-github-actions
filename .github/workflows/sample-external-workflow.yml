@@ -2,6 +2,12 @@ name: Sample external controller workflow
 
 on:
   workflow_dispatch:
+    inputs:
+      session_timeout:
+        description: "Timeout value in seconds"
+        required: true
+        default: "10"
+        type: number
 
 jobs:
   redis-service:
@@ -148,6 +154,10 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y redis-tools
 
+      - name: Stay awake for test
+        run: |
+          sleep ${{ inputs.session_timeout }}
+      
       - name: Dismiss redis server job
         run: |
           redis-cli -h redis-server -p 6379 DEL main_service
