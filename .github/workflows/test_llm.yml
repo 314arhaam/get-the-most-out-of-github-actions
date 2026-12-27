@@ -141,7 +141,7 @@ jobs:
       
       - name: Setup tailscale ssh
         run: |
-          tailscale set --ssh
+          sudo tailscale set --ssh
       
       - name: Install Redis CLI
         run: |
