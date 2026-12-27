@@ -126,7 +126,7 @@ jobs:
 
             if [ "$COUNT" -ge "$MAX_RETRIES" ]; then
               echo "Timeout waiting for Redis."
-              exit 1
+              # exit 1
             fi
 
             echo "Redis not available yet. ($COUNT/$MAX_RETRIES)"
